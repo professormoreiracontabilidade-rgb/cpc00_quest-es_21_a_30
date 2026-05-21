@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CFC na Palma da Mão - CPC 00</title>
+
+<style>
+
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  font-family:Arial, Helvetica, sans-serif;
+  background:linear-gradient(180deg,#eefdf1,#dcffe6);
+  color:#1f3a28;
+}
+
+.app{
+  max-width:430px;
+  margin:auto;
+  min-height:100vh;
+  padding:12px;
+}
+
+.header{
+  background:linear-gradient(135deg,#0ca678,#39d98a,#8df0b8);
+  color:white;
+  padding:18px;
+  border-radius:24px;
+  text-align:center;
+  box-shadow:0 6px 18px rgba(0,0,0,.18);
+  margin-bottom:12px;
+}
+
+.header h1{
+  margin:0;
+  font-size:21px;
+}
+
+.header h2{
+  margin:6px 0 0;
+  font-size:15px;
+}
+
+.header p{
+  margin-top:6px;
+  font-size:12px;
+}
+
+.topo{
+  display:flex;
+  gap:8px;
+  margin-bottom:10px;
+}
+
+.info{
+  flex:1;
+  background:white;
+  padding:10px;
+  border-radius:14px;
+  text-align:center;
+  color:#0a8f68;
+  font-size:13px;
+  font-weight:bold;
+  box-shadow:0 3px 10px rgba(0,0,0,.10);
+}
+
+.painel{
+  background:white;
+  border-radius:18px;
+  padding:10px;
+  margin-bottom:12px;
+  box-shadow:0 4px 12px rgba(0,0,0,.10);
+}
+
+.painel h3{
+  margin:0 0 10px;
+  text-align:center;
+  color:#0a8f68;
+  font-size:13px;
+}
+
+.grade{
+  display:flex;
+  overflow-x:auto;
+  gap:6px;
+}
+
+.btn-numero{
+  min-width:42px;
+  padding:8px;
+  border:none;
+  border-radius:12px;
+  background:linear-gradient(135deg,#0ca678,#39d98a,#8df0b8);
+  color:white;
+  font-size:12px;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 3px 8px rgba(0,0,0,.15);
+}
+
+.btn-numero.ativo{
+  outline:3px solid #ffe082;
+}
+
+.card{
+  background:white;
+  border-radius:24px;
+  padding:18px;
+  box-shadow:0 6px 20px rgba(0,0,0,.12);
+  min-height:540px;
+}
+
+.enunciado{
+  font-size:15px;
+  line-height:1.6;
+  color:#087c58;
+  font-weight:bold;
+  white-space:pre-line;
+}
+
+.alternativa{
+  background:#f3fff7;
+  border:2px solid #c6f5d6;
+  border-radius:16px;
+  padding:14px;
+  margin:10px 0;
+  cursor:pointer;
+  line-height:1.45;
+  font-size:14px;
+  font-weight:bold;
+  transition:.2s;
+}
+
+.alternativa:hover{
+  background:#e7fff0;
+}
+
+.correta{
+  background:#d9ffd9!important;
+  border-color:#17a317!important;
+}
+
+.errada{
+  background:#ffdcdc!important;
+  border-color:#d10000!important;
+}
+
+.resposta{
+  display:none;
+  margin-top:18px;
+  background:#effff5;
+  border-left:6px solid #0ca678;
+  border-radius:14px;
+  padding:15px;
+  line-height:1.6;
+  font-size:14px;
+  white-space:pre-line;
+}
+
+.exibir .resposta{
+  display:block;
+}
+
+.botoes{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-top:18px;
+}
+
+button{
+  background:linear-gradient(135deg,#0ca678,#39d98a,#8df0b8);
+  color:white;
+  border:none;
+  border-radius:14px;
+  padding:12px;
+  font-size:13px;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 4px 12px rgba(0,0,0,.15);
+}
+
+.btn-largo{
+  grid-column:span 2;
+}
+
+.rodape{
+  text-align:center;
+  margin:14px 0 4px;
+  color:#0a8f68;
+  font-size:12px;
+  font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<div class="header">
+  <h1>📱 CFC NA PALMA DA MÃO</h1>
+  <h2>CPC 00 (R2)</h2>
+  <p>Questões 21 a 30</p>
+</div>
+
+<div class="topo">
+  <div class="info" id="score">0 / 10</div>
+  <div class="info" id="contador">Questão 21</div>
+</div>
+
+<div class="painel">
+  <h3>📌 Navegação Rápida</h3>
+  <div class="grade" id="painelQuestoes"></div>
+</div>
+
+<div id="quiz"></div>
+
+<div class="rodape">
+Curso de Contabilidade Professor Moreira
+</div>
+
+</div>
+
+<script>
+
+const questoes = [
+
+{
+q:`21. A informação contábil-financeira relevante é aquela capaz de:`,
+a:[
+`(A) eliminar riscos empresariais.`,
+`(B) substituir auditorias.`,
+`(C) influenciar decisões dos usuários.`,
+`(D) garantir lucro futuro.`,
+`(E) impedir fraudes.`
+],
+c:2,
+r:`✅ Gabarito: C
+
+Informação relevante é aquela capaz de influenciar decisões econômicas dos usuários.`
+},
+
+{
+q:`22. A comparabilidade permite aos usuários:`,
+a:[
+`(A) evitar estimativas contábeis.`,
+`(B) comparar informações entre entidades e períodos.`,
+`(C) eliminar subjetividade.`,
+`(D) impedir mudanças de políticas contábeis.`,
+`(E) substituir a verificabilidade.`
+],
+c:1,
+r:`✅ Gabarito: B
+
+Comparabilidade ajuda na análise entre períodos e entidades diferentes.`
+},
+
+{
+q:`23. Um passivo é definido como:`,
+a:[
+`(A) obrigação presente da entidade.`,
+`(B) expectativa futura de lucro.`,
+`(C) entrada de benefícios econômicos.`,
+`(D) recurso econômico controlado.`,
+`(E) aumento patrimonial futuro.`
+],
+c:0,
+r:`✅ Gabarito: A
+
+Passivo:
+obrigação presente de transferir recurso econômico.`
+},
+
+{
+q:`24. A prudência consiste em:`,
+a:[
+`(A) superavaliar passivos.`,
+`(B) subavaliar ativos.`,
+`(C) exercer cautela em julgamentos sob incerteza.`,
+`(D) eliminar riscos.`,
+`(E) reconhecer perdas futuras automaticamente.`
+],
+c:2,
+r:`✅ Gabarito: C
+
+Prudência:
+uso de cautela em condições de incerteza.`
+},
+
+{
+q:`25. A característica qualitativa da verificabilidade ajuda a assegurar que:`,
+a:[
+`(A) usuários sempre concordem.`,
+`(B) informações sejam neutras.`,
+`(C) diferentes observadores possam chegar a consenso.`,
+`(D) demonstrações sejam resumidas.`,
+`(E) não existam estimativas.`
+],
+c:2,
+r:`✅ Gabarito: C
+
+Verificabilidade:
+diferentes observadores conseguem chegar a consenso razoável.`
+},
+
+{
+q:`26. Receita representa:`,
+a:[
+`(A) redução do patrimônio líquido.`,
+`(B) obrigação presente.`,
+`(C) entrada de benefícios econômicos que aumentam o patrimônio líquido.`,
+`(D) saída de caixa.`,
+`(E) obrigação tributária.`
+],
+c:2,
+r:`✅ Gabarito: C
+
+Receita aumenta o patrimônio líquido.`
+},
+
+{
+q:`27. A materialidade depende:`,
+a:[
+`(A) apenas do valor monetário.`,
+`(B) apenas da legislação.`,
+`(C) da natureza ou magnitude da informação.`,
+`(D) exclusivamente do julgamento do auditor.`,
+`(E) apenas do lucro líquido.`
+],
+c:2,
+r:`✅ Gabarito: C
+
+Materialidade depende da natureza e/ou magnitude da informação.`
+},
+
+{
+q:`28. Um recurso econômico é definido como:`,
+a:[
+`(A) direito com potencial de produzir benefícios econômicos.`,
+`(B) obrigação futura.`,
+`(C) direito condicionado ao lucro.`,
+`(D) ativo apenas tangível.`,
+`(E) patrimônio líquido disponível.`
+],
+c:0,
+r:`✅ Gabarito: A
+
+Recurso econômico:
+direito que possui potencial de gerar benefícios econômicos.`
+},
+
+{
+q:`29. A essência sobre a forma significa que:`,
+a:[
+`(A) contratos verbais prevalecem sempre.`,
+`(B) registros devem refletir a substância econômica.`,
+`(C) documentos fiscais são dispensáveis.`,
+`(D) forma jurídica nunca importa.`,
+`(E) somente ativos físicos são reconhecidos.`
+],
+c:1,
+r:`✅ Gabarito: B
+
+Os registros devem refletir a substância econômica dos eventos.`
+},
+
+{
+q:`30. A utilidade da informação financeira é maximizada quando ela é:`,
+a:[
+`(A) relevante e representa fidedignamente.`,
+`(B) somente tempestiva.`,
+`(C) apenas comparável.`,
+`(D) exclusivamente verificável.`,
+`(E) apenas compreensível.`
+],
+c:0,
+r:`✅ Gabarito: A
+
+As características fundamentais são:
+✔ relevância
+✔ representação fidedigna`
+}
+
+];
+
+let atual = 0;
+let pontos = 0;
+let respondidas = Array(questoes.length).fill(false);
+let respostasAluno = Array(questoes.length).fill(null);
+
+function carregarQuestao(){
+
+const q = questoes[atual];
+
+document.getElementById("contador").innerText =
+`Questão ${atual + 21}`;
+
+document.getElementById("quiz").innerHTML = `
+
+<div class="card" id="card">
+
+<div class="enunciado">${q.q}</div>
+
+${q.a.map((alt,i)=>`
+<div class="alternativa" onclick="responder(${i})">
+${alt}
+</div>
+`).join("")}
+
+<div class="resposta">${q.r}</div>
+
+<div class="botoes">
+
+<button onclick="voltar()">⬅️ Voltar</button>
+
+<button onclick="proxima()">Próxima ➡️</button>
+
+<button onclick="mostrarResposta()" class="btn-largo">
+👁️ Mostrar Resposta
+</button>
+
+<button onclick="reiniciar()" class="btn-largo">
+🔄 Reiniciar
+</button>
+
+</div>
+
+</div>
+`;
+
+restaurarVisual();
+atualizarPainel();
+
+}
+
+function responder(i){
+
+if(respondidas[atual]) return;
+
+respondidas[atual] = true;
+respostasAluno[atual] = i;
+
+if(i === questoes[atual].c){
+pontos++;
+}
+
+marcarAlternativas();
+
+document.getElementById("card")
+.classList.add("exibir");
+
+atualizarScore();
+atualizarPainel();
+
+}
+
+function marcarAlternativas(){
+
+const alternativas =
+document.querySelectorAll(".alternativa");
+
+alternativas.forEach((alt,index)=>{
+
+if(index === questoes[atual].c){
+alt.classList.add("correta");
+}
+
+if(index === respostasAluno[atual]
+&& index !== questoes[atual].c){
+alt.classList.add("errada");
+}
+
+});
+
+}
+
+function restaurarVisual(){
+
+if(respondidas[atual]){
+
+marcarAlternativas();
+
+document.getElementById("card")
+.classList.add("exibir");
+
+}
+
+}
+
+function atualizarScore(){
+
+document.getElementById("score").innerText =
+`${pontos} / ${questoes.length}`;
+
+}
+
+function atualizarPainel(){
+
+const painel =
+document.getElementById("painelQuestoes");
+
+painel.innerHTML = "";
+
+questoes.forEach((q,i)=>{
+
+let status = "⏳";
+
+if(respondidas[i]){
+status =
+respostasAluno[i] === questoes[i].c
+? "✅" : "❌";
+}
+
+painel.innerHTML += `
+<button class="btn-numero ${i === atual ? 'ativo' : ''}"
+onclick="irPara(${i})">
+${i+21} ${status}
+</button>
+`;
+
+});
+
+}
+
+function irPara(i){
+atual = i;
+carregarQuestao();
+}
+
+function mostrarResposta(){
+document.getElementById("card")
+.classList.add("exibir");
+}
+
+function proxima(){
+
+if(atual < questoes.length -1){
+atual++;
+carregarQuestao();
+}
+
+}
+
+function voltar(){
+
+if(atual > 0){
+atual--;
+carregarQuestao();
+}
+
+}
+
+function reiniciar(){
+
+atual = 0;
+pontos = 0;
+
+respondidas =
+Array(questoes.length).fill(false);
+
+respostasAluno =
+Array(questoes.length).fill(null);
+
+atualizarScore();
+carregarQuestao();
+
+}
+
+carregarQuestao();
+atualizarScore();
+
+</script>
+
+</body>
+</html>
